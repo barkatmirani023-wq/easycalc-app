@@ -1,0 +1,39 @@
+# EasyCalc Privacy Policy (draft for the Play Store listing)
+
+Last updated: 2 Dec 2026
+
+## What EasyCalc collects
+
+EasyCalc collects no personal data
+No name • no email • no phone number • no location • no contacts and no photos
+No account and no signup • so there is no account data to collect
+
+## What stays on your phone
+
+Your favourites • your recent calculators • your most used calculators and your saved results are stored only on your phone
+They never leave your phone and they are never sent to us or to anyone else
+Deleting the app deletes them
+
+## Calculations
+
+All calculations run on your phone
+Your numbers are never sent to a server
+
+## Third parties
+
+EasyCalc sends no data to any third party
+No ads network • no analytics service and no tracking in the app
+
+## Children
+
+EasyCalc is safe for all ages
+It collects nothing from anyone • including children
+
+## Changes
+
+If this policy ever changes • the new version will be shown here with a new date
+
+## Contact
+
+Questions about this policy go to the EasyCalc website
+https://easycalc-six.vercel.app/
