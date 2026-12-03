@@ -41,7 +41,7 @@ export default function HistoryScreen() {
           const calc = calculators.find((c) => c.slug === h.slug);
           return (
             <Link key={h.id} href={`/calculator/${h.slug}` as never} asChild>
-              <Pressable style={[styles.item, { backgroundColor: t.card }]}>
+              <Pressable style={StyleSheet.flatten([styles.item, { backgroundColor: t.card }])}>
                 <CategoryIcon slug={calc?.category || 'finance'} size={52} />
                 <View style={{ flex: 1, gap: 2 }}>
                   <Text style={[styles.name, { color: t.text }]} numberOfLines={1}>{h.name}</Text>

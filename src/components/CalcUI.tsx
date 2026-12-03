@@ -61,7 +61,7 @@ export function CalculatorRow({ calc, badge }: { calc: Calculator; badge?: strin
   const p = PALETTES[calc.category] || PALETTES.finance;
   return (
     <Link href={`/calculator/${calc.slug}` as never} asChild>
-      <Pressable style={[styles.row, { backgroundColor: t.card }, shadow]}>
+      <Pressable style={StyleSheet.flatten([styles.row, { backgroundColor: t.card }, shadow])}>
         <CategoryIcon slug={calc.category} size={56} />
         <View style={styles.rowText}>
           <Text style={[styles.rowName, { color: t.text }]} numberOfLines={1}>
@@ -86,7 +86,7 @@ export function QuickPickCard({ calc, note }: { calc: Calculator; note?: string 
   const p = PALETTES[calc.category] || PALETTES.finance;
   return (
     <Link href={`/calculator/${calc.slug}` as never} asChild>
-      <Pressable style={[styles.pick, { backgroundColor: p.accent }, shadow]}>
+      <Pressable style={StyleSheet.flatten([styles.pick, { backgroundColor: p.accent }, shadow])}>
         <View style={styles.pickArt}>
           <CategoryArt slug={calc.category} size={96} />
         </View>
@@ -112,7 +112,7 @@ export function CategoryPill({ slug, count }: { slug: string; count: number }) {
   if (!cat) return null;
   return (
     <Link href={`/category/${slug}` as never} asChild>
-      <Pressable style={[styles.pill, { backgroundColor: t.card }, shadow]}>
+      <Pressable style={StyleSheet.flatten([styles.pill, { backgroundColor: t.card }, shadow])}>
         <CategoryIcon slug={slug} size={44} />
         <View>
           <Text style={[styles.pillName, { color: t.text }]}>{cleanText(cat.name)}</Text>
@@ -131,7 +131,7 @@ export function CategoryCard({ slug, count, big }: { slug: string; count: number
   if (!cat) return null;
   return (
     <Link href={`/category/${slug}` as never} asChild>
-      <Pressable style={[styles.catCard, big && styles.catCardBig, { backgroundColor: t.card }, shadow]}>
+      <Pressable style={StyleSheet.flatten([styles.catCard, big && styles.catCardBig, { backgroundColor: t.card }, shadow])}>
         <View style={[styles.catArt, { backgroundColor: p.bg }]}>
           <CategoryArt slug={slug} size={150} />
         </View>
@@ -186,7 +186,7 @@ export function QuickTile({ calc, bg, deep }: { calc: Calculator; bg: string; de
   const t = useTheme();
   return (
     <Link href={`/calculator/${calc.slug}` as never} asChild>
-      <Pressable style={[styles.tile, { backgroundColor: bg }]}>
+      <Pressable style={StyleSheet.flatten([styles.tile, { backgroundColor: bg }])}>
         <View style={styles.tileIcon}>
           <CategoryIcon slug={calc.category} size={40} />
         </View>
@@ -211,7 +211,7 @@ export function SubjectCard({ slug, count }: { slug: string; count: number }) {
   if (!cat) return null;
   return (
     <Link href={`/category/${slug}` as never} asChild>
-      <Pressable style={[styles.subject, { backgroundColor: t.card }, shadow]}>
+      <Pressable style={StyleSheet.flatten([styles.subject, { backgroundColor: t.card }, shadow])}>
         <CategoryIcon slug={slug} size={64} />
         <Text style={[styles.subjectName, { color: t.text }]} numberOfLines={1}>
           {cleanText(cat.name)}
@@ -232,7 +232,7 @@ export function NumberedRow({ index, calc }: { index: number; calc: Calculator }
   const p = PALETTES[calc.category] || PALETTES.finance;
   return (
     <Link href={`/calculator/${calc.slug}` as never} asChild>
-      <Pressable style={[styles.numRow, { backgroundColor: t.card }, shadow]}>
+      <Pressable style={StyleSheet.flatten([styles.numRow, { backgroundColor: t.card }, shadow])}>
         <View style={[styles.numTile, { backgroundColor: p.bg }]}>
           <Text style={[styles.numText, { color: p.deep }]}>{index + 1}</Text>
         </View>

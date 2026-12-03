@@ -94,7 +94,7 @@ export default function HomeScreen() {
 
   const seeAll = (href: '/(tabs)/saved' | '/(tabs)/history', label: string) => (
     <Link href={href} asChild>
-      <Pressable style={[styles.seeAllPill, { backgroundColor: t.accentSoft }]}>
+      <Pressable style={StyleSheet.flatten([styles.seeAllPill, { backgroundColor: t.accentSoft }])}>
         <Text style={[styles.seeAll, { color: t.accent }]}>{label}</Text>
       </Pressable>
     </Link>
@@ -171,7 +171,7 @@ export default function HomeScreen() {
           title="Quick Access"
           action={
             <Link href="/all" asChild>
-              <Pressable style={[styles.seeAllPill, { backgroundColor: t.accentSoft }]}>
+              <Pressable style={StyleSheet.flatten([styles.seeAllPill, { backgroundColor: t.accentSoft }])}>
                 <Text style={[styles.seeAll, { color: t.accent }]}>View All</Text>
               </Pressable>
             </Link>
@@ -210,7 +210,7 @@ export default function HomeScreen() {
           title="Categories"
           action={
             <Link href="/(tabs)/categories" asChild>
-              <Pressable style={[styles.seeAllPill, { backgroundColor: t.accentSoft }]}>
+              <Pressable style={StyleSheet.flatten([styles.seeAllPill, { backgroundColor: t.accentSoft }])}>
                 <Text style={[styles.seeAll, { color: t.accent }]}>Explore</Text>
               </Pressable>
             </Link>
@@ -226,7 +226,7 @@ export default function HomeScreen() {
           <>
             <SectionTitle title="Latest saved result" action={seeAll('/(tabs)/history', 'History')} />
             <Link href={`/calculator/${latestSaved.slug}` as never} asChild>
-              <Pressable style={[styles.savedBanner, { backgroundColor: t.accent }]}>
+              <Pressable style={StyleSheet.flatten([styles.savedBanner, { backgroundColor: t.accent }])}>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.savedName}>{cleanText(latestSaved.name)}</Text>
                   <Text style={styles.savedResult}>{latestSaved.result}</Text>
