@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { DEFAULT_CURRENCY_CODE, isCurrencyCode } from './currency';
 
 export interface HistoryItem {
   id: string;
@@ -15,6 +16,10 @@ interface AppData {
   // Theme accent, picked from the reference-style Themes row (Ref 4 Age+).
   accentName: string;
   setAccent: (name: string) => void;
+  // Currency, picked from the Saved screen. USD is the default, money
+  // results show in this currency and money amounts are typed in it.
+  currencyCode: string;
+  setCurrency: (code: string) => void;
   favorites: string[];
   toggleFavorite: (slug: string) => void;
   isFavorite: (slug: string) => boolean;
@@ -30,7 +35,7 @@ interface AppData {
 }
 
 const Ctx = createContext<AppData | null>(null);
-const KEYS = { theme: 'easycalc:theme', accent: 'easycalc:accent', fav: 'easycalc:favorites', rec: 'easycalc:recents', hist: 'easycalc:history', use: 'easycalc:usage' };
+const KEYS = { theme: 'easycalc:theme', accent: 'easycalc:accent', fav: 'easycalc:favorites', rec: 'easycalc:recents', hist: 'easycalc:history', use: 'easycalc:usage', currency: 'easycalc:currency' };
 
 // Theme accents, from the reference designs: the Age+ screen (Ref 4) offers
 // several theme colours plus Light and Dark mode, so the app does too.
@@ -51,6 +56,7 @@ export const ACCENTS: AccentChoice[] = [
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [dark, setDark] = useState(false);
   const [accentName, setAccentName] = useState('Blue');
+  const [currencyCode, setCurrencyCode] = useState(DEFAULT_CURRENCY_CODE);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [recents, setRecents] = useState<string[]>([]);
   const [usage, setUsage] = useState<Record<string, number>>({});
@@ -60,15 +66,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     (async () => {
       try {
-        const [t, a, f, r, h, u] = await Promise.all([
+        const [t, a, f, r, h, u, cur] = await Promise.all([
           AsyncStorage.getItem(KEYS.theme),
           AsyncStorage.getItem(KEYS.accent),
           AsyncStorage.getItem(KEYS.fav),
           AsyncStorage.getItem(KEYS.rec),
           AsyncStorage.getItem(KEYS.hist),
           AsyncStorage.getItem(KEYS.use),
+          AsyncStorage.getItem(KEYS.currency),
         ]);
         if (t === 'dark') setDark(true);
+        if (cur && isCurrencyCode(cur)) setCurrencyCode(cur);
         if (a && ACCENTS.some((x) => x.name === a)) setAccentName(a);
         if (f) setFavorites(JSON.parse(f));
         if (r) setRecents(JSON.parse(r));
@@ -92,6 +100,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (!ACCENTS.some((x) => x.name === name)) return;
     setAccentName(name);
     AsyncStorage.setItem(KEYS.accent, name).catch(() => {});
+  }, []);
+
+  const setCurrency = useCallback((code: string) => {
+    if (!isCurrencyCode(code)) return;
+    setCurrencyCode(code);
+    AsyncStorage.setItem(KEYS.currency, code).catch(() => {});
   }, []);
 
   const toggleFavorite = useCallback((slug: string) => {
@@ -144,6 +158,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       toggleDark,
       accentName,
       setAccent,
+      currencyCode,
+      setCurrency,
       favorites,
       toggleFavorite,
       isFavorite: (slug: string) => favorites.includes(slug),
@@ -156,7 +172,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       clearHistory,
       loaded,
     }),
-    [dark, toggleDark, accentName, setAccent, favorites, toggleFavorite, recents, addRecent, mostUsed, usage, history, addHistory, clearHistory, loaded],
+    [dark, toggleDark, accentName, setAccent, currencyCode, setCurrency, favorites, toggleFavorite, recents, addRecent, mostUsed, usage, history, addHistory, clearHistory, loaded],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

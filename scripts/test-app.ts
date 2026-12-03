@@ -3,6 +3,7 @@ import { calculators } from '../src/lib/calculators';
 import { categories } from '../src/lib/categories';
 import { compute } from '../src/lib/formulas';
 import { formatValue } from '../src/lib/format';
+import { CURRENCIES, DEFAULT_CURRENCY_CODE, convertCurrency, formatMoney } from '../src/lib/currency';
 import { cleanText } from '../src/lib/text';
 
 let failures = 0;
@@ -49,6 +50,25 @@ check(
   formatValue(addDays, 'result', addDaysRes.result) === '31 Jan 2026',
   `got ${formatValue(addDays, 'result', addDaysRes.result)}`,
 );
+
+// 3b. Currency changer: 10 currencies, USD is the default, money results
+// show the selected symbol and code, and the static rates table converts.
+const mortgageCalc = calculators.find((c) => c.slug === 'mortgage-calculator')!;
+check('currency list has 10 currencies', CURRENCIES.length === 10, `got ${CURRENCIES.length}`);
+check('default currency is USD', DEFAULT_CURRENCY_CODE === 'USD', `got ${DEFAULT_CURRENCY_CODE}`);
+check(
+  'Mortgage result is $1,199.10 USD by default',
+  formatValue(mortgageCalc, 'monthly', Number(mortgage.monthly)) === '$1,199.10 USD',
+  `got ${formatValue(mortgageCalc, 'monthly', Number(mortgage.monthly))}`,
+);
+check(
+  'Mortgage result shows Rs and PKR when PKR is selected',
+  formatValue(mortgageCalc, 'monthly', Number(mortgage.monthly), 'PKR') === 'Rs1,199.10 PKR',
+  `got ${formatValue(mortgageCalc, 'monthly', Number(mortgage.monthly), 'PKR')}`,
+);
+check('100 USD converts to about 28000 PKR', Math.abs(convertCurrency(100, 'USD', 'PKR') - 28000) < 0.01, `got ${convertCurrency(100, 'USD', 'PKR')}`);
+check('100 USD converts to about 92 EUR', Math.abs(convertCurrency(100, 'USD', 'EUR') - 92) < 0.01, `got ${convertCurrency(100, 'USD', 'EUR')}`);
+check('formatMoney uses the PKR symbol', formatMoney(100, 'PKR') === 'Rs100.00 PKR', `got ${formatMoney(100, 'PKR')}`);
 
 // 4. Every calculator produces a result with its default values
 let bad = 0;

@@ -57,7 +57,7 @@ function greeting(): string {
 export default function HomeScreen() {
   const t = useTheme();
   const insets = useSafeAreaInsets();
-  const { dark, toggleDark, recents, favorites, mostUsed, usageCount, history } = useAppData();
+  const { dark, toggleDark, recents, favorites, mostUsed, usageCount, history, currencyCode } = useAppData();
   const [query, setQuery] = useState('');
   const q = query.trim().toLowerCase();
 
@@ -134,6 +134,11 @@ export default function HomeScreen() {
             <Text style={styles.greet}>{greeting()}</Text>
             <Text style={styles.dateLine}>{dateLine}</Text>
           </View>
+          <Link href="/(tabs)/saved" asChild>
+            <Pressable style={styles.darkBtn} accessibilityLabel="Change currency">
+              <Text style={styles.curPill}>{currencyCode}</Text>
+            </Pressable>
+          </Link>
           <Pressable
             onPress={toggleDark}
             style={styles.darkBtn}
@@ -304,6 +309,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  curPill: { fontSize: 13, fontWeight: '900', color: '#ffffff' },
   body: { paddingHorizontal: 20, paddingTop: 4 },
   statRow: { flexDirection: 'row', gap: 12, marginBottom: 12 },
   tileRow: { flexDirection: 'row', gap: 12, marginBottom: 12 },

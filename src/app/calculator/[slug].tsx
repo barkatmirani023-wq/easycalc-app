@@ -19,6 +19,7 @@ export function generateStaticParams(): Array<{ slug: string }> {
   return calculators.map((c) => ({ slug: c.slug }));
 }
 import { formatValue, resultSummary } from '../../lib/format';
+import { MONEY_INPUT_KEYS } from '../../lib/currency';
 import { cleanText } from '../../lib/text';
 import { useAppData, useTheme } from '../../lib/store';
 import { QuickPickCard } from '../../components/CalcUI';
@@ -29,7 +30,7 @@ export default function CalculatorScreen() {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const { slug } = useLocalSearchParams<{ slug: string }>();
-  const { addRecent, addHistory, favorites, toggleFavorite, isFavorite } = useAppData();
+  const { addRecent, addHistory, favorites, toggleFavorite, isFavorite, currencyCode } = useAppData();
   const calc = calculators.find((c) => c.slug === slug);
   const [values, setValues] = useState<Record<string, number | string>>({});
   const [copied, setCopied] = useState(false);
@@ -73,7 +74,7 @@ export default function CalculatorScreen() {
   }
 
   const p = PALETTES[calc.category] || PALETTES.finance;
-  const summary = resultSummary(calc, results);
+  const summary = resultSummary(calc, results, currencyCode);
   const fav = isFavorite(calc.slug);
   const mainOutput = calc.outputs[0];
   const otherOutputs = calc.outputs.slice(1);
@@ -151,7 +152,7 @@ export default function CalculatorScreen() {
         </View>
         <Text style={styles.resultLabel}>{mainOutput ? cleanText(mainOutput.label) : 'Result'}</Text>
         <Text style={styles.resultValue} numberOfLines={1} adjustsFontSizeToFit>
-          {mainOutput ? formatValue(calc, mainOutput.key, results[mainOutput.key]) : '—'}
+          {mainOutput ? formatValue(calc, mainOutput.key, results[mainOutput.key], currencyCode) : '—'}
         </Text>
         {/* Breakdown grid, from the Age+ calculator (Ref 4): the extra
             results sit in a 3-column grid of tiles — Weeks, Days, Hours in
@@ -164,7 +165,7 @@ export default function CalculatorScreen() {
                   {cleanText(o.label)}
                 </Text>
                 <Text style={styles.otherValue} numberOfLines={1} adjustsFontSizeToFit>
-                  {formatValue(calc, o.key, results[o.key])}
+                  {formatValue(calc, o.key, results[o.key], currencyCode)}
                 </Text>
               </View>
             ))}
@@ -183,6 +184,7 @@ export default function CalculatorScreen() {
             <View key={inp.key} style={styles.inputBlock}>
               <Text style={[styles.inputLabel, { color: t.text }]}>
                 {cleanText(inp.label)}
+                {calc.outputs.some((o) => o.format === 'currency') && inp.type === 'number' && MONEY_INPUT_KEYS.has(inp.key) ? ` • ${currencyCode}` : ''}
                 {inp.unit ? ` • ${cleanText(inp.unit)}` : ''}
               </Text>
               {inp.type === 'select' ? (
