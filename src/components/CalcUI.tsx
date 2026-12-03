@@ -25,7 +25,7 @@ const shadow = {
   elevation: 4,
 };
 
-export function SearchBar({ value, onChange, placeholder, autoFocus, onDark }: { value: string; onChange: (v: string) => void; placeholder: string; autoFocus?: boolean; onDark?: boolean }) {
+export function SearchBar({ value, onChange, placeholder, autoFocus, onDark, onSubmit }: { value: string; onChange: (v: string) => void; placeholder: string; autoFocus?: boolean; onDark?: boolean; onSubmit?: () => void }) {
   const t = useTheme();
   // onDark: the search bar sits on the coloured header band (Ref 5 Student
   // Portal), so it is always a white pill with dark text, like the reference.
@@ -41,6 +41,7 @@ export function SearchBar({ value, onChange, placeholder, autoFocus, onDark }: {
         placeholder={placeholder}
         placeholderTextColor={dim}
         returnKeyType="search"
+        onSubmitEditing={onSubmit}
         clearButtonMode="while-editing"
         autoFocus={autoFocus}
         style={[styles.search, { color: ink }]}

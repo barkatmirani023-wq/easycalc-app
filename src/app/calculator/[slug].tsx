@@ -10,6 +10,14 @@ import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { calculators } from '../../lib/calculators';
 import { compute } from '../../lib/formulas';
+
+// Static web export: prerender one HTML page per calculator, so every
+// calculator has a real URL on the static host. Without this the export
+// only writes a single literal calculator/[slug].html file and every real
+// calculator URL returns 404 on Vercel.
+export function generateStaticParams(): Array<{ slug: string }> {
+  return calculators.map((c) => ({ slug: c.slug }));
+}
 import { formatValue, resultSummary } from '../../lib/format';
 import { cleanText } from '../../lib/text';
 import { useAppData, useTheme } from '../../lib/store';

@@ -7,6 +7,14 @@ import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { calculators } from '../../lib/calculators';
 import { categories } from '../../lib/categories';
+
+// Static web export: prerender one HTML page per category, so every
+// category has a real URL on the static host. Without this the export
+// only writes a single literal category/[slug].html file and every real
+// category URL returns 404 on Vercel.
+export function generateStaticParams(): Array<{ slug: string }> {
+  return categories.map((c) => ({ slug: c.slug }));
+}
 import { cleanText } from '../../lib/text';
 import { useTheme } from '../../lib/store';
 import { CalculatorRow } from '../../components/CalcUI';

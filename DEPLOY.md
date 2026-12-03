@@ -29,6 +29,16 @@ Both steps below are done locally and verified — no config change is left befo
 2. `@expo/metro-runtime ^58.0.17` is now a direct dependency in `package.json` and hoisted to the top level in `package-lock.json` — this was the missing piece that made the static export fail with `Unable to resolve "@expo/metro-runtime"` from `@expo/router-server` • the package was only nested under `expo-router` before, so the router server could not resolve it
 3. Verified 2 Dec 2026: `npx expo export --platform web` now succeeds — 13 static routes, `dist/index.html` plus `dist/calculator/[slug].html` and `dist/category/[slug].html`, 6.6M `dist` folder • typecheck passes and app tests pass (Mortgage $1,199.10 • BMI 22.86 • Compound Interest $1,283.36)
 
+## Web routing fix (done 3 Dec 2026)
+
+The first live deploy on 3 Dec 2026 exposed a real fault: the home page loaded but every other page returned Vercel 404 and the tab bar never showed on web • Root cause: the static export wrote only one literal `calculator/[slug].html` file because no route exported `generateStaticParams`, and Vercel serves clean URLs only for files that exist • Fix, all done locally and verified by a fresh export:
+
+1. `src/app/calculator/[slug].tsx` and `src/app/category/[slug].tsx` now export `generateStaticParams` — the export now writes one HTML file per calculator (290) and per category (11)
+2. New `src/app/search.tsx` — a real `/search` route with its own page, and submitting any search bar in the app now opens it
+3. The tab bar in `src/app/(tabs)/_layout.tsx` is now drawn by hand from plain buttons instead of the navigator built in bar, so it renders the same on web and on native
+4. New `vercel.json` in the app root with `cleanUrls` on — so `/all` serves `all.html` and `/calculator/mortgage-calculator` serves its own prerendered file • No SPA rewrite is used, because every real route now has its own file
+5. After this fix, redeploy the same way as the first deploy: push the code and let Vercel rebuild, or redeploy from the Vercel dashboard
+
 ## Deploy steps — Vercel dashboard (recommended)
 
 Do all of this in barkat's own browser • signed in to Vercel as barkatmirani023-3307 • in the EasyCalc team • Nothing below has been done yet — no Vercel project • no GitHub repo • and no deploy was created here
@@ -66,8 +76,10 @@ If that exact name is taken • Vercel offers a similar free name such as `easyc
 After deploy • open the live URL and check:
 
 - Home loads with the greeting • search • quick picks and category pills
-- Searching finds a calculator • for example Mortgage
-- Opening Mortgage Calculator shows $1,199.10 as the monthly payment
+- The floating tab bar shows Home • Explore • Saved • History and each tab opens
+- Searching finds a calculator • for example Mortgage, and `/search` loads on its own
+- Opening Mortgage Calculator shows $1,199.10 as the monthly payment, and its URL loads directly without a 404
+- Opening `/all` and a category page loads, with no 404
 - The app works without signing in and without installing anything
 
 ## Long term care

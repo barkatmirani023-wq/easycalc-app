@@ -84,6 +84,11 @@ export default function HomeScreen() {
 
   const today = new Date().toLocaleDateString('en-US', { weekday: 'long' });
   const dateLine = `${today} • ${new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+  // Submitting the search bar opens the dedicated search page, so a search
+  // has a real shareable URL on the web build. Typing still filters here.
+  const submitSearch = () => {
+    if (q) router.push({ pathname: '/search', params: { q: query.trim() } });
+  };
   // Indigo-violet header like the Student Portal (Ref 5); deep indigo at night.
   const headerBg = dark ? '#312E81' : '#4F46E5';
 
@@ -98,7 +103,7 @@ export default function HomeScreen() {
   if (q) {
     return (
       <View style={[styles.wrap, { backgroundColor: t.bg, paddingTop: insets.top + 12 }]}>
-        <SearchBar value={query} onChange={setQuery} placeholder="Search 290 calculators" autoFocus />
+        <SearchBar value={query} onChange={setQuery} placeholder="Search 290 calculators" autoFocus onSubmit={submitSearch} />
         <Text style={[styles.count, { color: t.muted }]}>
           {filtered.length} result{filtered.length === 1 ? '' : 's'}
         </Text>
@@ -138,7 +143,7 @@ export default function HomeScreen() {
           </Pressable>
         </View>
         <Text style={styles.helloSub}>Have a great day ahead</Text>
-        <SearchBar value={query} onChange={setQuery} placeholder="Search 290 calculators" onDark />
+        <SearchBar value={query} onChange={setQuery} placeholder="Search 290 calculators" onDark onSubmit={submitSearch} />
       </View>
 
       <ScrollView

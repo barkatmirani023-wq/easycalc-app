@@ -17,6 +17,11 @@ export default function AllScreen() {
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<'name' | 'category'>('name');
   const q = query.trim().toLowerCase();
+  // Submitting the search bar opens the dedicated search page, so a search
+  // has a real shareable URL on the web build. Typing still filters here.
+  const submitSearch = () => {
+    if (q) router.push({ pathname: '/search', params: { q: query.trim() } });
+  };
 
   const list = useMemo(() => {
     const all = [...calculators].sort((a, b) =>
@@ -44,7 +49,7 @@ export default function AllScreen() {
       </View>
       <View style={styles.searchRow}>
         <View style={{ flex: 1 }}>
-          <SearchBar value={query} onChange={setQuery} placeholder="Search all 290" autoFocus={false} />
+          <SearchBar value={query} onChange={setQuery} placeholder="Search all 290" autoFocus={false} onSubmit={submitSearch} />
         </View>
         <Pressable
           onPress={() => setSort(sort === 'name' ? 'category' : 'name')}
